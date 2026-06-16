@@ -1,0 +1,195 @@
+/* --- GLOBAL --- */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #334155; /* Solid mid-grey fallback */
+  color: #f8fafc; /* Crisp white text for readability against grey */
+  overflow-x: hidden;
+}
+
+/* Quantum Fog Background Animations (Titanium & Mixed Grey) */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* A rich mixture of light, mid, and dark greys */
+  background: linear-gradient(135deg, #64748b 0%, #334155 50%, #1e293b 100%); 
+}
+
+.blob {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  filter: blur(120px); 
+  opacity: 0.5; /* High enough to see the varied greys through the glass */
+  border-radius: 50%;
+  animation: drift 25s infinite alternate ease-in-out;
+}
+
+/* Mixed Grey Palette for the drifting clouds */
+.blob-1 { background: #94a3b8; top: -250px; left: -200px; } /* Lighter Slate Grey */
+.blob-2 { background: #475569; bottom: -250px; right: -100px; animation-delay: -7s; } /* Mid Slate Grey */
+.blob-3 { background: #0f172a; top: 30%; left: 40%; animation-duration: 30s; } /* Dark Charcoal Grey */
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(150px, 150px) scale(1.1); }
+}
+
+.app-container {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- HEADER --- */
+.app-heading {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 20%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  letter-spacing: -1.5px;
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.2); /* Soft white shine */
+}
+
+.ai-status {
+  text-align: center;
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* --- DROPZONE (Smoked Glass with White Highlights) --- */
+.dropzone {
+  border: 1px solid rgba(255, 255, 255, 0.5); /* Crisp white border */
+  border-radius: 24px; 
+  padding: 100px 30px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); /* Very faint white to create glass */
+  backdrop-filter: blur(24px); 
+  -webkit-backdrop-filter: blur(24px);
+  /* Deep shadow for depth, Pure white inset for the top edge highlight */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dropzone:hover {
+  border-color: #ffffff; /* Brightens on hover */
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Scanning Line (Pure White) */
+.dropzone::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: scan 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  opacity: 0;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.dropzone:hover::before { opacity: 1; }
+
+@keyframes scan {
+  0% { top: -10px; }
+  100% { top: 100%; }
+}
+
+/* --- BUTTONS --- */
+.reset-button {
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.1); 
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1e293b; /* Dark grey text on hover */
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* --- RESULT CARDS --- */
+.cleaning-report, .graph-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  
+  /* Readability Upgrades */
+  color: #ffffff; /* Forces pure white text */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* Subtle dark shadow behind text to contrast with light blobs */
+}
+
+/* Ensures all nested tags (like paragraphs, spans, or lists) inside the cards stay pure white */
+.cleaning-report *, .graph-card * {
+  color: #ffffff;
+}
+
+.ai-insight-box {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-left: 4px solid #ffffff; /* Pure white accent */
+  border-radius: 0 12px 12px 0;
+  padding: 24px;
+  margin-bottom: 25px;
+  color: #ffffff; /* Changed to pure white */
+  font-style: italic;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* Same shadow protection here */
+}
+
+/* Ensure any spans or bold text inside the insight box also stay white */
+.ai-insight-box * {
+  color: #ffffff;
+}
